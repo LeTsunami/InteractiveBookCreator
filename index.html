@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<!-- saved from url=(0055)file:///D:/Download/Interactive_Book_Creator%20(4).html -->
-<html lang="en" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive Book Creator</title>
 <style>
 :root{--bg:#f3f1ec;--pn:#fff;--ink:#222;--ac:#2a7de1;--bd:#d8d4cb}
@@ -18,9 +16,12 @@ input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:6px
 #stage{flex:1;min-width:0;overflow:auto;text-align:center}
 #pw{position:relative;display:inline-block;max-width:100%;box-shadow:0 3px 14px #0005;touch-action:none;user-select:none;cursor:crosshair}
 #pw img{display:block;max-width:100%;width:760px}
-.r{position:absolute;border:2px solid;border-radius:4px;pointer-events:none}
+.r{position:absolute;border:2px solid;border-radius:4px;cursor:move;touch-action:none;z-index:1}
+.r b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:22px;height:18px;background:#2a7de1;color:#fff;border-radius:5px 5px 0 0;font:700 12px/18px Arial;text-align:center;cursor:move;z-index:3}
+.r u{position:absolute;width:12px;height:12px;background:#fff;border:2px solid #2a7de1;border-radius:50%;z-index:3}.r u[data-c=nw]{left:-8px;top:-8px;cursor:nwse-resize}.r u[data-c=ne]{right:-8px;top:-8px;cursor:nesw-resize}.r u[data-c=sw]{left:-8px;bottom:-8px;cursor:nesw-resize}.r u[data-c=se]{right:-8px;bottom:-8px;cursor:nwse-resize}
+.bm{position:absolute;background:linear-gradient(#8fe87a,#2aa52a);border:1px solid #1b7a1b;border-radius:5px;color:#fff;font:800 10px Arial;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:2;overflow:hidden;box-shadow:0 2px 5px #0006}.bm:active{cursor:grabbing}
 .r.m{border-color:#17a34a;background:#17a34a22}.r.b{border-color:#e01e1e;background:#e01e1e22}.r.ml{border-color:#d97706;background:#d9770622}
-.r i{position:absolute;top:-1px;left:-1px;background:inherit;font:700 11px Arial;padding:0 4px;color:#000;background:#fff;border-radius:3px}
+.r i{pointer-events:none;position:absolute;top:-1px;left:-1px;background:inherit;font:700 11px Arial;padding:0 4px;color:#000;background:#fff;border-radius:3px}
 #side{width:320px;flex:none;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:10px;max-height:calc(100vh - 90px);overflow:auto}
 .it{border:1px solid var(--bd);border-radius:8px;padding:6px;margin-bottom:8px}.it.hl{border-color:var(--ac)}
 .it textarea{width:100%;height:46px;margin-top:4px;resize:vertical}.it div{display:flex;justify-content:space-between;align-items:center}
@@ -29,19 +30,19 @@ input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:6px
 @media(max-width:860px){#app{flex-direction:column}#side{width:100%;max-height:none}}
 </style></head><body>
 <header>
-<button id="lg">عربي</button><button class="p" id="op" data-k="op">📂 Open PDF / images</button><input id="fi" type="file" accept=".pdf,image/*" multiple="" hidden="">
+<button id="lg">EN</button><button class="p" id="op" data-k="op"></button><input id="fi" type="file" accept=".pdf,image/*" multiple hidden>
 <span class="modes">
-<label><input type="radio" name="md" value="m" checked=""><span data-k="m1">🟩 Choice</span></label>
-<label><input type="radio" name="md" value="b"><span data-k="m2">🟥 Blank</span></label>
-<label><input type="radio" name="md" value="ml"><span data-k="m3">🟧 Long answer</span></label></span>
-<button id="pv" disabled="">◀</button><span id="pi">—</span><button id="nx" disabled="">▶</button>
+<label><input type="radio" name="md" value="m" checked><span data-k="m1"></span></label>
+<label><input type="radio" name="md" value="b"><span data-k="m2"></span></label>
+<label><input type="radio" name="md" value="ml"><span data-k="m3"></span></label></span>
+<button id="pv" disabled>◀</button><span id="pi">—</span><button id="nx" disabled>▶</button>
 <span style="flex:1"></span>
-<button id="pre" disabled="" data-k="pre">👁 Preview</button><button class="p" id="ex" disabled="" data-k="ex">⬇ Export HTML</button>
+<button id="pre" disabled data-k="pre"></button><button class="p" id="ex" disabled data-k="ex"></button>
 </header>
-<div id="app"><div id="stage"><div id="empty" data-k="empty">Open a PDF or PNG/JPG pages, then drag a rectangle over each answer.<br><span class="hint">Pages convert automatically. Answers can be in Arabic or English.</span></div><div id="pw" hidden=""><img id="im" alt=""><div id="ov"></div></div></div>
-<aside id="side"><b data-k="bk">Book details</b><br><input id="ti" placeholder="Title" value="Interactive Book" style="width:100%;margin:6px 0"><input id="hd" placeholder="Header" value="Unit" style="width:100%;margin-bottom:6px"><input id="ft" dir="auto" data-p="ft" placeholder="Footer (your name)" style="width:100%;margin-bottom:10px">
-<div class="hint" data-k="hint">🟩 Choice: mark the correct option (green box)<br>🟥 Blank: a short word over the blank<br>🟧 Long answer: a sentence or two<br>Drag on the page to draw a rectangle.</div><hr><div id="li"></div></aside></div>
-<footer id="cf" dir="auto" style="text-align:center;padding:16px 12px 24px;opacity:.75;font-size:13px;font-weight:600">Made by: Karas Remon - Salam Prep Secondary Schools, Prep 2/A</footer>
+<div id="app"><div id="stage"><div id="empty" data-k="empty"></div><div id="pw" hidden><img id="im" alt=""><div id="ov"></div></div></div>
+<aside id="side"><b data-k="bk"></b><br><input id="ti" placeholder="Title" value="Interactive Book" style="width:100%;margin:6px 0"><input id="hd" placeholder="Header" value="Unit" style="width:100%;margin-bottom:6px"><input id="ft" dir="auto" data-p="ft" placeholder="Footer" style="width:100%;margin-bottom:10px">
+<div class="hint" data-k="hint"></div><hr><div id="li"></div></aside></div>
+<footer id="cf" dir="auto" style="text-align:center;padding:16px 12px 24px;opacity:.75;font-size:13px;font-weight:600"></footer>
 <script>/**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
@@ -256,7 +257,7 @@ d.items.forEach(it=>{
   const bw=it.t==='l'?8.8:Math.max(7,it.w/W*100);
   const w=it.t==='l'?Math.max(it.w,Math.min(it.a.length*5.4+60,W-it.x-30)):Math.max(it.w,it.a.length*5.3+6);
   Object.assign(a.style,{left:px(it.x),top:py(it.y-1),width:px(Math.min(w,W-it.x-6)),height:py(it.h+2),paddingLeft:it.t==='l'?'9.8cqw':'.6cqw'});
-  Object.assign(b.style,{left:px(it.bx!=null?it.bx:it.x),top:py(it.y+(it.h-0.025*W)/2),width:(it.bw!=null?it.bw:(it.t==='l'?8.8:Math.max(bw,7)))+'cqw'});
+  Object.assign(b.style,{left:px(it.bx!=null?it.bx:it.x),top:py(it.by!=null?it.by:it.y+(it.h-0.025*W)/2),width:(it.bw!=null?it.bw:(it.t==='l'?8.8:Math.max(bw,7)))+'cqw'});
   if(it.t==='b')b.style.height=py(it.h);
   const tg=()=>{const o=a.classList.toggle('on');b.textContent=o?'HIDE':'ANSWER';if(it.t==='b')b.style.display=o?'none':'block'};
   b.onclick=tg;a.onclick=()=>{if(it.t==='b')tg()};
@@ -907,11 +908,11 @@ function fitA(a){const sc=(GA&&GA.z)||1;let f=1.7*sc;a.style.fontSize=f+'cqw';wh
 <script>
 const L={ar:{op:'📂 افتح PDF / صور',m1:'🟩 اختيار',m2:'🟥 فراغ',m3:'🟧 إجابة طويلة',pre:'👁 معاينة',ex:'⬇ تصدير HTML',bk:'بيانات الكتاب',ft:'Footer (اسمك)',
 empty:'افتح ملف PDF أو صور PNG/JPG للكتاب، وبعدين اسحب مستطيل على مكان كل إجابة.<br><span class="hint">الصفحات بتتحول تلقائي. الإجابات تقدر تكتبها عربي أو إنجليزي.</span>',
-hint:'🟩 اختيار: بتحدد الإجابة الصح (مربع أخضر)<br>🟥 فراغ: كلمة قصيرة فوق الفراغ<br>🟧 إجابة طويلة: جملة أو سطرين<br>اسحب على الصفحة لرسم مستطيل.',
+hint:'🟩 اختيار: بتحدد الإجابة الصح (مربع أخضر)<br>🟥 فراغ: كلمة قصيرة فوق الفراغ<br>🟧 إجابة طويلة: جملة أو سطرين<br>اسحب على الصفحة لرسم مستطيل.<br>✋ اسحب ✥ الأزرق فوق المستطيل (أو المستطيل نفسه) لتحريكه، واسحب النقط الزرقاء في الأركان لتغيير حجمه.<br>🟢 اسحب زرار ANSWER الأخضر لأي مكان تحبه.',
 cv:'جاري التحويل',er:'مشكلة في',tm:'🟩 اختيار',tb:'🟥 فراغ',tml:'🟧 طويلة',ph:'الإجابة...',no:'مفيش إجابات في الصفحة دي لسه.',pg:'صفحة',lg:'EN'},
 en:{op:'📂 Open PDF / images',m1:'🟩 Choice',m2:'🟥 Blank',m3:'🟧 Long answer',pre:'👁 Preview',ex:'⬇ Export HTML',bk:'Book details',ft:'Footer (your name)',
 empty:'Open a PDF or PNG/JPG pages, then drag a rectangle over each answer.<br><span class="hint">Pages convert automatically. Answers can be in Arabic or English.</span>',
-hint:'🟩 Choice: mark the correct option (green box)<br>🟥 Blank: a short word over the blank<br>🟧 Long answer: a sentence or two<br>Drag on the page to draw a rectangle.',
+hint:'🟩 Choice: mark the correct option (green box)<br>🟥 Blank: a short word over the blank<br>🟧 Long answer: a sentence or two<br>Drag on the page to draw a rectangle.<br>✋ Drag the blue ✥ above a rectangle (or the rectangle itself) to move it, or the blue corner dots to resize it.<br>🟢 Drag the green ANSWER button anywhere you like.',
 cv:'Converting',er:'Problem with',tm:'🟩 Choice',tb:'🟥 Blank',tml:'🟧 Long',ph:'Answer...',no:'No answers on this page yet.',pg:'Page',lg:'عربي'}};
 const CR={en:'Created with Interactive Book Creator by Karas Remon - Salam Prep Secondary Schools, Prep 2/A',ar:'تم إنشاؤه باستخدام اداة صنع الكتب التفاعلية من تطوير كاراس ريمون - مدارس السلام الإعدادية الثانوية المشتركة، الصف الثاني الإعدادي/A'};
 const FT={en:'Made by: Karas Remon - Salam Prep Secondary Schools, Prep 2/A',ar:'إعداد: كاراس ريمون - مدارس السلام الإعدادية الثانوية المشتركة، الصف الثاني الإعدادي/a'};
@@ -920,7 +921,7 @@ const t=k=>L[lang][k],$=i=>document.getElementById(i),P=[];
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=t(e.dataset.k));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  $('lg').textContent=t('lg');$('cf').textContent=FT[lang];if(typeof cur!='undefined'&&P.length){$('pi').textContent=t('pg')+' '+(cur+1)+' / '+P.length;draw()}}
-let cur=0,dr=null;const UW=550;
+let cur=0,dr=null,dg=null,rz=null;const BW=48.4,BH=13.75,bp=o=>o.t=='m'?{x:o.bx,y:o.by,w:BW,h:BH}:o.t=='ml'?{x:o.bx??o.x,y:o.by??o.y,w:BW,h:BH}:{x:o.bx??o.x,y:o.by??(o.y+(o.h-BH)/2),w:Math.max(38.5,o.w),h:o.h};const UW=550;
 {const u=URL.createObjectURL(new Blob([$('pwk').textContent],{type:'text/javascript'}));try{pdfjsLib.GlobalWorkerOptions.workerPort=new Worker(u)}catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=u}}
 const j=(c,q)=>c.toDataURL('image/jpeg',q).split(',')[1];
 async function addPdf(f){const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
@@ -934,23 +935,28 @@ $('fi').onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>a.name.local
 function show(k){cur=Math.max(0,Math.min(P.length-1,k));$('im').src='data:image/jpeg;base64,'+P[cur].img;$('pi').textContent=t('pg')+' '+(cur+1)+' / '+P.length;$('pv').disabled=cur==0;$('nx').disabled=cur==P.length-1;draw()}
 $('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);
 const U=(v,p)=>v/$('im').clientWidth*UW,rnd=v=>Math.round(v*2)/2;
-function draw(hl){const p=P[cur],s=$('im').clientWidth/UW;$('ov').innerHTML=p.items.map((o,i)=>`<div class="r ${o.t}" style="left:${o.x*s}px;top:${o.y*s}px;width:${o.w*s}px;height:${o.h*s}px"><i>${i+1}</i></div>`).join('');
+function draw(hl){const p=P[cur],s=$('im').clientWidth/UW;$('ov').innerHTML=p.items.map((o,i)=>`<div class="r ${o.t}" data-i="${i}" style="left:${o.x*s}px;top:${o.y*s}px;width:${o.w*s}px;height:${o.h*s}px"><i>${i+1}</i><b data-c="mv">✥</b><u data-c="nw"></u><u data-c="ne"></u><u data-c="sw"></u><u data-c="se"></u></div>`).join('')+p.items.map((o,i)=>{const b=bp(o);return`<div class="bm" data-i="${i}" style="left:${b.x*s}px;top:${b.y*s}px;width:${b.w*s}px;height:${b.h*s}px;font-size:${Math.max(7,b.h*s*.55)}px">ANSWER</div>`}).join('');
  $('li').innerHTML=p.items.map((o,i)=>`<div class="it${hl===i?' hl':''}"><div><span class="tg">#${i+1} ${t('t'+o.t)}</span><button data-d="${i}">🗑</button></div>${o.t=='m'?'':`<textarea data-i="${i}" dir="auto" placeholder="${t('ph')}">${(o.a||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>`}</div>`).join('')||'<span class="hint">'+t('no')+'</span>'}
 $('im').onload=()=>draw();addEventListener('resize',()=>P.length&&draw());
 $('li').oninput=e=>{if(e.target.dataset.i!=null)P[cur].items[e.target.dataset.i].a=e.target.value};
 $('li').onclick=e=>{if(e.target.dataset.d!=null){P[cur].items.splice(e.target.dataset.d,1);draw()}};
 const pw=$('pw'),pt=e=>{const r=$('im').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*UW,y:(e.clientY-r.top)/r.width*UW}};
-pw.onpointerdown=e=>{e.preventDefault();pw.setPointerCapture(e.pointerId);dr=pt(e);dr.e=document.createElement('div');dr.e.className='r b';$('ov').append(dr.e)};
-pw.onpointermove=e=>{if(!dr)return;const q=pt(e),s=$('im').clientWidth/UW,x=Math.min(dr.x,q.x),y=Math.min(dr.y,q.y);Object.assign(dr.e.style,{left:x*s+'px',top:y*s+'px',width:Math.abs(q.x-dr.x)*s+'px',height:Math.abs(q.y-dr.y)*s+'px'})};
-pw.onpointerup=e=>{if(!dr)return;const q=pt(e),x=Math.min(dr.x,q.x),y=Math.min(dr.y,q.y),w=Math.abs(q.x-dr.x),h=Math.abs(q.y-dr.y);dr=null;
+pw.onpointerdown=e=>{e.preventDefault();const m=e.target.closest('.bm');if(m){pw.setPointerCapture(e.pointerId);const o=P[cur].items[m.dataset.i];dg={o,m,b0:bp(o),q:pt(e)};return}
+ const rr=e.target.closest('.r');if(rr&&rr.dataset.i!=null){pw.setPointerCapture(e.pointerId);const o=P[cur].items[rr.dataset.i],u=e.target.closest('u,b');rz={o,c:u?u.dataset.c:'mv',s:{...o},q:pt(e)};return}
+ pw.setPointerCapture(e.pointerId);dr=pt(e);dr.e=document.createElement('div');dr.e.className='r b';$('ov').append(dr.e)};
+pw.onpointermove=e=>{if(rz){const q=pt(e),dx=q.x-rz.q.x,dy=q.y-rz.q.y,s=rz.s,Hu=UW*P[cur].h/P[cur].w,o=rz.o;let L=s.x,T=s.y,Rt=s.x+s.w,B=s.y+s.h;
+ if(rz.c=='mv'){const w=s.w,h=s.h;L=Math.max(0,Math.min(UW-w,s.x+dx));T=Math.max(0,Math.min(Hu-h,s.y+dy));Rt=L+w;B=T+h}
+ else{if(rz.c[1]=='w')L=Math.max(0,Math.min(Rt-6,L+dx));else Rt=Math.min(UW,Math.max(L+6,Rt+dx));if(rz.c[0]=='n')T=Math.max(0,Math.min(B-6,T+dy));else B=Math.min(Hu,Math.max(T+6,B+dy))}
+ o.x=rnd(L);o.y=rnd(T);o.w=rnd(Rt-L);o.h=rnd(B-T);if(o.t=='m'&&!o.bm)o.by=o.y;draw();return}
+ if(dg){const q=pt(e),s=$('im').clientWidth/UW,w=dg.b0.w,h=dg.b0.h;dg.o.bm=1;dg.o.bx=rnd(Math.max(0,Math.min(UW-w,dg.b0.x+q.x-dg.q.x)));dg.o.by=rnd(Math.max(0,Math.min(UW*P[cur].h/P[cur].w-h,dg.b0.y+q.y-dg.q.y)));dg.m.style.left=dg.o.bx*s+'px';dg.m.style.top=dg.o.by*s+'px';return}if(!dr)return;const q=pt(e),s=$('im').clientWidth/UW,x=Math.min(dr.x,q.x),y=Math.min(dr.y,q.y);Object.assign(dr.e.style,{left:x*s+'px',top:y*s+'px',width:Math.abs(q.x-dr.x)*s+'px',height:Math.abs(q.y-dr.y)*s+'px'})};
+pw.onpointerup=e=>{if(rz){rz=null;draw();return}if(dg){dg=null;draw();return}if(!dr)return;const q=pt(e),x=Math.min(dr.x,q.x),y=Math.min(dr.y,q.y),w=Math.abs(q.x-dr.x),h=Math.abs(q.y-dr.y);dr=null;
  if(w<4||h<4){draw();return}const t=document.querySelector('[name=md]:checked').value,it={t,x:rnd(x),y:rnd(y),w:rnd(w),h:rnd(h)};
  if(t==='m'){it.bx=UW-85;it.by=it.y}else it.a='';P[cur].items.push(it);draw(P[cur].items.length-1);const ta=$('li').querySelector('[data-i="'+(P[cur].items.length-1)+'"]');ta&&ta.focus()};
 function build(){const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),
- D=P.map(p=>({W:UW,H:rnd(p.h/p.w*UW*10)/10,img:p.img,items:p.items.map(t=>{const o={...t};if(t.t!=='m'&&!o.a)o.a='?';return o})}));
+ D=P.map(p=>({W:UW,H:rnd(p.h/p.w*UW*10)/10,img:p.img,items:p.items.map(t=>{const o={...t};delete o.bm;if(t.t!=='m'&&!o.a)o.a='?';return o})}));
  return $('tpl').textContent.split('<\\/script').join('</script').split('@@D@@').join(JSON.stringify(D).replace(/<\//g,'<\\/')).split('@@TITLE@@').join(esc($('ti').value||'Interactive Book')).split('@@HDR@@').join(esc($('hd').value)).split('@@FOOT@@').join(($('ft').value.trim()?'<div dir="auto">'+esc($('ft').value.trim())+'</div>':'')+'<div dir="auto" style="font-size:12px;font-weight:600;opacity:.65;margin-top:4px">'+esc(CR[lang])+'</div>')}
 const blob=()=>new Blob([build()],{type:'text/html'});
 $('pre').onclick=()=>window.open(URL.createObjectURL(blob()),'_blank');
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob());a.download=($('ti').value||'Interactive').replace(/[^\w\-]+/g,'_')+'.html';a.click()};
 $('lg').onclick=()=>{lang=lang=='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()};applyLang();
-</script>
-</body></html>
+</script></body></html>
